@@ -1,0 +1,16 @@
+services:
+  sbg-ros2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sbg-driver-image
+    container_name: sbg-driver-container
+    devices:
+      - /dev:/dev
+    stdin_open: true
+    tty: true
+    privileged: true
+    network_mode: "host"
+    command: ros2 launch sbg_driver sbg_device_launch.py
+    group_add:
+      - dialout

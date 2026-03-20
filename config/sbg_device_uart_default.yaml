@@ -12,12 +12,12 @@
 
     odometry:
       # Enable ROS odometry messages.
-      enable: false
+      enable: true
       # Publish odometry transforms.
       publishTf: true
       # Odometry frame IDs.
       odomFrameId: "odom"
-      baseFrameId: "base_link"
+      baseFrameId: "base_footprint"
       initFrameId: "map"
 
     # Configuration of the device with ROS.
@@ -32,9 +32,9 @@
       baudRate: 115200
 
       # List of fallback baud rates to test if configured baud rate doesn't work.
-      # fallbackBaudRates:
-      #   - 460800
-      #   - 921600
+      fallbackBaudRates:
+        - 460800
+        - 921600
 
       # Port Id
       # 0 PORT_A: Main communication interface. Full duplex.
@@ -109,7 +109,7 @@
       # 2 Module connected on PORT_C
       # 3 Module connected on PORT_D
       # 5 Module is connected internally
-      gnss1ModulePortAssignment: 255
+      gnss1ModulePortAssignment: 5
       # GNSS module sync assignment:
       # 0 Module is disabled
       # 1 Synchronization is done using SYNC_IN_A pin
@@ -119,7 +119,7 @@
       # 5 Synchronization is internal
       # 6 Synchronization is done using SYNC_OUT_A pin
       # 7 Synchronization is done using SYNC_OUT_B pin
-      gnss1ModuleSyncAssignment: 0
+      gnss1ModuleSyncAssignment: 5
       # RTCM input port assignment for Ellipse-N DGPS (see gnss1ModulePortAssignment for values)
       rtcmPortAssignment: 255
       # Odometer module pin assignment
@@ -165,7 +165,7 @@
       # 104 Used on Ellipse-E to setup a connection to ublox in read only mode.
       # 106 Used on Ellipse-E to setup a connection to Novatel receiver in read only mode.
       # 107 Used on Ellipse-D by default
-      gnss_model_id: 101
+      gnss_model_id: 107
     
       #GNSS primary antenna lever arm in IMU X axis (m)
       primaryLeverArmX: 0.0
@@ -188,7 +188,7 @@
       # 2 [Reserved] The GNSS dual antenna information will be used but the secondary lever arm is not known.
       # 3 The GNSS dual antenna information will be used and we have a rough guess for the secondary lever arm.
       # 4 The GNSS dual antenna information will be used and the secondary lever arm is accurately entered and doesn't need online re-estimation.
-      secondaryLeverMode: 1
+      secondaryLeverMode: 3
     
       # Rejection mode for position
       # 0 Measurement is not taken into account
@@ -256,19 +256,19 @@
 
       # Ros standard output:
       # Note: If true publish ROS standard messages.
-      ros_standard: false
+      ros_standard: true
 
       # Frame convention:
       # Note: If true messages are expressed in the ENU convention.
       #
       # true : ENU convention (X east, Y north, Z up)
       # false (default): NED convention (X north, Y east, Z down)
-      use_enu: false
+      use_enu: true
 
       # Frame ID:
       # Note: If the frame convention is NED so the default frame ID is (imu_link_ned)
       #       else if the convention is ENU so the default frame ID is (imu_link)
-      frame_id: "imu_link_ned"
+      frame_id: "imu_link"
     
       # Status general, clock, com aiding, solution, heave
       log_status: 200
