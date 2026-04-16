@@ -14,7 +14,7 @@
       # Enable ROS odometry messages.
       enable: true
       # Publish odometry transforms.
-      publishTf: true
+      publishTf: false
       # Odometry frame IDs.
       odomFrameId: "odom"
       baseFrameId: "base_footprint"
@@ -188,7 +188,7 @@
       # 2 [Reserved] The GNSS dual antenna information will be used but the secondary lever arm is not known.
       # 3 The GNSS dual antenna information will be used and we have a rough guess for the secondary lever arm.
       # 4 The GNSS dual antenna information will be used and the secondary lever arm is accurately entered and doesn't need online re-estimation.
-      secondaryLeverMode: 3
+      secondaryLeverMode: 4
     
       # Rejection mode for position
       # 0 Measurement is not taken into account
@@ -312,7 +312,7 @@
       # Air data
       log_air_data: 0
       # Short IMU data
-      log_imu_short: 8
+      log_imu_short: 0
 
     rtcm:
       # Should ros driver subscribe to RTCM topic
